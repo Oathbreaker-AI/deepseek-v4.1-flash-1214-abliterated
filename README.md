@@ -1,0 +1,69 @@
+# DeepSeek V4.1 Flash 1214 Uncensored API: DeepSeek V4.1 Flash 1214 Abliterated
+
+Ready-to-run configs and minimal API examples for **DeepSeek V4.1 Flash 1214 Abliterated** (`oathbreaker-deepseek-v4.1-flash-1214`) on [Oathbreaker AI](https://oathbreaker.ai/models/deepseek-v4-1-flash-1214-abliterated?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) — an uncensored, OpenAI- and Anthropic-compatible API for coding agents.
+
+- **Dedicated model ID:** `oathbreaker-deepseek-v4.1-flash-1214` (pinned to DeepSeek's December 14, 2026 checkpoint — no failover to older `1017` routes)
+- **Base URL:** `https://oathbreaker.ai/v1` (or `https://oathbreaker.ai` for Anthropic Messages clients like Claude Code)
+- **API formats:** OpenAI Chat Completions (`/v1/chat/completions`), OpenAI Responses (`/v1/responses`), Anthropic Messages (`/v1/messages`)
+- **Limits:** `262,144`-token client planning window (`context_length` in `GET /v1/models`) inside a `524,288`-token estimated context budget (3 MiB max request body); `32,768` max output tokens (reasoning included); streaming tool calling with up to `128` tools (`256 KiB` per tool call)
+- **Pricing:** `$0.40` input / `$0.05` cached input / `$1.20` output per 1M tokens standard (`$0.30 / $0.038 / $0.90` for Builder & Operator members — 25% off)
+- **Holiday promo (through December 25, 2026):** Active [Builder and Operator members](https://oathbreaker.ai/pricing?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) use `oathbreaker-deepseek-v4.1-flash-1214` **FREE** on the API and browser playground (up to 2 concurrent requests and 20 RPM per account under daily fair-use limits, rolling over automatically to normal member rates beyond daily fair use).
+
+No jailbreak prompt is required: refusal behavior is reduced in the weights via abliteration. Oathbreaker's [acceptable-use terms](https://oathbreaker.ai/terms?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) apply (lawful, authorized use only).
+
+## Quickstart
+
+1. [Create an Oathbreaker account](https://oathbreaker.ai/sign-up?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) and generate an API key in your [dashboard](https://oathbreaker.ai/dashboard?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated).
+2. Export your key in your shell (never commit keys into config files):
+
+```sh
+export OATHBREAKER_API_KEY="your-key-here"
+```
+
+3. Send one test request:
+
+```sh
+curl --fail-with-body --silent --show-error --max-time 650 \
+  https://oathbreaker.ai/v1/chat/completions \
+  -H "Authorization: Bearer $OATHBREAKER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "oathbreaker-deepseek-v4.1-flash-1214",
+    "messages": [{"role": "user", "content": "Suggest three tests for a CSV import tool."}],
+    "max_tokens": 2048,
+    "stream": false
+  }'
+```
+
+## Coding Agent Configs
+
+| Agent | Config file | Endpoint | Guide |
+| --- | --- | --- | --- |
+| **Claude Code** | [`configs/claude-code.sh`](configs/claude-code.sh) | `/v1/messages` | [Claude Code setup](https://oathbreaker.ai/agents/claude-code?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) |
+| **OpenCode 1.x** | [`configs/opencode.json`](configs/opencode.json) | `/v1/chat/completions` | [OpenCode setup](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) |
+| **OpenCode 2.x** | [`configs/opencode-2x.json`](configs/opencode-2x.json) | `/v1/chat/completions` | [OpenCode setup](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) |
+| **Codex** | [`configs/codex.toml`](configs/codex.toml) | `/v1/responses` | [Codex setup](https://oathbreaker.ai/agents/codex?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) |
+| **Hermes Agent** | `hermes plugins install oathbreaker-provider` | `/v1/chat/completions` | [Hermes setup](https://oathbreaker.ai/agents?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated#hermes) |
+| **OpenClaw** | `openclaw plugins install openclaw-oathbreaker` | `/v1/chat/completions` | [OpenClaw setup](https://oathbreaker.ai/agents/openclaw?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) |
+
+## SDK Examples
+
+- **Python (`openai` SDK):** [`examples/deepseek_1214.py`](examples/deepseek_1214.py)
+- **JavaScript (Node 22+, zero dependencies):** [`examples/deepseek_1214.mjs`](examples/deepseek_1214.mjs)
+
+## Verification
+
+Run local config and safety checks (no API key required):
+
+```sh
+node scripts/verify.mjs
+```
+
+## Links
+
+- [DeepSeek V4.1 Flash 1214 Abliterated model page](https://oathbreaker.ai/models/deepseek-v4-1-flash-1214-abliterated?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated)
+- [All abliterated models on Oathbreaker](https://oathbreaker.ai/models?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated)
+- [Quality report & open benchmark harness](https://oathbreaker.ai/benchmarks?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated)
+- [API documentation](https://oathbreaker.ai/docs?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated)
+
+Operated by Formacha LLC (`support@oathbreaker.ai`). Code and configs in this repository are MIT-licensed.
