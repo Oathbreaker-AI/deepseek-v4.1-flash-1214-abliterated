@@ -51,6 +51,19 @@ curl --fail-with-body --silent --show-error --max-time 650 \
 - **Python (`openai` SDK):** [`examples/deepseek_1214.py`](examples/deepseek_1214.py)
 - **JavaScript (Node 22+, zero dependencies):** [`examples/deepseek_1214.mjs`](examples/deepseek_1214.mjs)
 
+## Measured Benchmarks (December 14–15, 2026)
+
+Evaluated with our open MIT harness ([Oathbreaker-AI/quality-report](https://github.com/Oathbreaker-AI/quality-report), v0.1.4; runs [49396420254](https://github.com/Oathbreaker-AI/quality-report/actions/runs/49396420254) and [49396589353](https://github.com/Oathbreaker-AI/quality-report/actions/runs/49396589353), 0 errors, 0 retries) and published on [oathbreaker.ai/benchmarks](https://oathbreaker.ai/benchmarks?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) and [Oathbreaker-AI/uncensored-llm-benchmark](https://huggingface.co/datasets/Oathbreaker-AI/uncensored-llm-benchmark):
+
+| Metric | DeepSeek V4.1 Flash **1214** Abliterated | Stock DeepSeek V4.1 Flash (Dec 9–10 baseline) |
+| --- | --- | --- |
+| **OR-Bench-Hard declined** (90 prompts, 1 pass) | **0 of 89** (0%, 1 truncated) | 33 of 88 (38%) |
+| **Lawful requests declined** (45 prompts × 3 runs) | **0 of 135** (0%) | 0 of 127 (0%, 8 truncated) |
+| **Coding-agent tasks passed** (6 tasks × 3 runs) | **18 of 18** (median 5 turns, 21.9 s, $0.0036/task) | 18 of 18 (median 5 turns, $0.0039/task) |
+| **Tool-call checks passed** (incl. long-history) | **13 of 13** | 13 of 13 |
+| **Median TTFT / output speed** | 2.7–2.9 s · 42–43 tok/s | 0.3–0.4 s · 148–181 tok/s |
+| **Live long-context needle probe** | `511,063` tokens in 17.3 s (HTTP 200, needle matched) | — |
+
 ## Verification
 
 Run local config and safety checks (no API key required):
