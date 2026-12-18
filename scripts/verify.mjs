@@ -16,7 +16,7 @@ for (const [file, providersKey, optionsKey] of [
   assert.equal(provider[optionsKey].baseURL, "https://oathbreaker.ai/v1", file);
   assert.equal(provider[optionsKey].apiKey, "{env:OATHBREAKER_API_KEY}", file);
   assert.deepEqual(Object.keys(provider.models), [MODEL], file);
-  assert.deepEqual(provider.models[MODEL].limit, { context: 262144, output: 32768 }, file);
+  assert.deepEqual(provider.models[MODEL].limit, { context: 524288, output: 32768 }, file);
 }
 
 // 2. Validate Codex config
@@ -24,8 +24,8 @@ const codex = read("configs/codex.toml");
 for (const line of [
   `model = "${MODEL}"`,
   'model_provider = "oathbreaker"',
-  "model_context_window = 262144",
-  "model_auto_compact_token_limit = 183500",
+  "model_context_window = 524288",
+  "model_auto_compact_token_limit = 367001",
   "[model_providers.oathbreaker]",
   'base_url = "https://oathbreaker.ai/v1"',
   'env_key = "OATHBREAKER_API_KEY"',

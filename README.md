@@ -5,7 +5,7 @@ Ready-to-run configs and minimal API examples for **DeepSeek V4.1 Flash 1214 Abl
 - **Dedicated model ID:** `oathbreaker-deepseek-v4.1-flash-1214` (pinned to DeepSeek's December 14, 2026 checkpoint — no failover to older `1017` routes)
 - **Base URL:** `https://oathbreaker.ai/v1` (or `https://oathbreaker.ai` for Anthropic Messages clients like Claude Code)
 - **API formats:** OpenAI Chat Completions (`/v1/chat/completions`), OpenAI Responses (`/v1/responses`), Anthropic Messages (`/v1/messages`)
-- **Limits:** `262,144`-token client planning window (`context_length` in `GET /v1/models`) inside a `524,288`-token estimated context budget (3 MiB max request body); `32,768` max output tokens (reasoning included); streaming tool calling with up to `128` tools (`256 KiB` per tool call)
+- **Limits:** `524,288`-token client planning window (`context_length` in `GET /v1/models`) inside a `1,048,576`-token estimated context budget (6 MiB max request body); `32,768` max output tokens (reasoning included); streaming tool calling with up to `128` tools (`256 KiB` per tool call)
 - **Pricing:** `$0.40` input / `$0.05` cached input / `$1.20` output per 1M tokens standard (`$0.30 / $0.038 / $0.90` for Builder & Operator members — 25% off)
 - **Holiday promo (through December 25, 2026):** Active [Builder and Operator members](https://oathbreaker.ai/pricing?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1214-abliterated) use `oathbreaker-deepseek-v4.1-flash-1214` **FREE** on the API and browser playground (up to 2 concurrent requests and 20 RPM per account under daily fair-use limits, rolling over automatically to normal member rates beyond daily fair use).
 
