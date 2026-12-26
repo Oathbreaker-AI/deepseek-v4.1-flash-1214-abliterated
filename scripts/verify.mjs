@@ -72,8 +72,7 @@ const short = (tokens) => (tokens % 1_048_576 === 0 ? `${tokens / 1_048_576}M` :
 const limits = /^- \*\*Limits:\*\*.*$/m.exec(readme)?.[0] ?? "";
 if (!limits) fail("README: the Limits line was not found");
 for (const [label, have, want] of [
-  ["planning window", number(/`([\d,]+)`-token(?: \(`[^`]+`\))? client planning window/), live.context_length],
-  ["context budget", number(/inside a `([\d,]+)`-token(?: \(`[^`]+`\))? estimated context budget/), live.context_window],
+  ["context window", number(/`([\d,]+)`-token(?: \(`[^`]+`\))? context window/), live.context_length],
   ["max output tokens", number(/`([\d,]+)` max output tokens/), live.max_output_tokens],
   ["max request body in MiB", number(/\(`?(\d+) MiB`? max request body\)/), settings.maxRequestBytes / 1_048_576],
   ["tools per request", number(/up to `(\d+)` tools/), settings.maxTools],
